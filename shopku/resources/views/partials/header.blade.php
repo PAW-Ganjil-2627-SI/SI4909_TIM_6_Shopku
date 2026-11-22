@@ -35,9 +35,12 @@
             @guest
                 <!-- TAMPILAN PENGUNJUNG -->
                 <div class="auth-buttons">
+                    <a class="login-button" href="{{ route('register') }}">Daftar</a>
+                    <span class="divider">|</span>
                     <a href="{{ route('admin.login') }}" class="login-button">
                         Masuk
                     </a>
+                    
                 </div>
 
                 <button class="sell-button" type="button">
@@ -75,7 +78,7 @@
                                 Pengaturan akun
                             </a>
 
-                            <a href="#" class="profile-menu-item">
+                            <a href="{{ route('cart.index')}} " class="profile-menu-item">
                                 <span>📦</span>
                                 Pesanan saya
                             </a>

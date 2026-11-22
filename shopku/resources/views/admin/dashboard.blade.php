@@ -104,7 +104,7 @@
                             <td>
                                 @if ($product->image)
                                     <img
-                                        src="{{ asset('storage/' . $product->image) }}"
+                                        src="{{ $product->imageUrl() }}"
                                         alt="{{ $product->name }}"
                                         class="admin-product-image"
                                     >

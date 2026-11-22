@@ -113,7 +113,7 @@
                         <a href="{{ route('products.show', $product->id) }}" class="product-link">
 
                             <img
-                                src="{{ asset('storage/' . $product->image) }}"
+                                src="{{ $product->imageUrl() }}"
                                 alt="{{ $product->name }}"
                             >
 

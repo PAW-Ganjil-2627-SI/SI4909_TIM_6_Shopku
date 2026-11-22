@@ -199,8 +199,11 @@ class ProductController extends Controller
 
 
     // MENAMPILKAN DETAIL PRODUK
-    public function show(Product $product)
+    public function show(int $id)
     {
+        $product = Product::active()->with('gudang')->findOrFail($id);
         return view('products.show', compact('product'));
     }
+    
+    
 }

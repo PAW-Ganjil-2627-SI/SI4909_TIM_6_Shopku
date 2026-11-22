@@ -4,7 +4,9 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProductController;
-
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\OrderController;
 // =====================================
 // HALAMAN UTAMA SHOPKU
 // =====================================
@@ -16,8 +18,8 @@ Route::get('/', [ProductController::class, 'index'])
 // DETAIL PRODUK
 // =====================================
 
-Route::get('/products/{product}', [ProductController::class, 'show'])
-    ->name('products.show');
+Route::get('/products/{id}', [ProductController::class, 'show'])
+    ->whereNumber('id')->name('products.show');
 
 // =====================================
 // LOGIN
@@ -51,6 +53,18 @@ Route::post('/logout', [AuthController::class, 'logout'])
 // AREA ADMIN
 // HANYA BISA DIAKSES ADMIN
 // =====================================
+Route::get('/keranjang', [CartController::class, 'index'])->name('cart.index');
+Route::post('/keranjang/tambah', [CartController::class, 'add'])->name('cart.add');
+Route::post('/keranjang/ubah', [CartController::class, 'update'])->name('cart.update');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout.show');
+    Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+    Route::post('/ongkir', [CheckoutController::class, 'quote'])->name('shipping.quote');
+
+    Route::get('/pesanan', [OrderController::class, 'index'])->name('orders.index');
+    Route::get('/pesanan/berhasil', [OrderController::class, 'success'])->name('orders.success');
+});
 
 Route::middleware(['auth', 'admin'])
     ->prefix('admin')
@@ -77,5 +91,7 @@ Route::middleware(['auth', 'admin'])
         // HAPUS PRODUK
         Route::delete('/products/{product}', [ProductController::class, 'destroy'])
             ->name('admin.products.destroy');
+        
+            
 
     });
