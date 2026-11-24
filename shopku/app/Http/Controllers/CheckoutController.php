@@ -6,6 +6,7 @@ use App\Exceptions\CheckoutException;
 use App\Services\CartService;
 use App\Services\CheckoutService;
 use App\Services\ShippingService;
+use App\Models\Voucher;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -31,6 +32,7 @@ class CheckoutController extends Controller
             'grup' => $grup,
             'subtotal' => (float) $grup->sum('subtotal'),
             'zonaPeta' => $this->shipping->zonas(),
+            'vouchers' => Voucher::where('status_voucher', 'Tersedia')->orderBy('potongan_harga', 'desc')->get(),
         ]);
     }
 
@@ -87,6 +89,7 @@ class CheckoutController extends Controller
                 'latitude' => ['required', 'numeric', 'between:-90,90'],
                 'longitude' => ['required', 'numeric', 'between:-180,180'],
                 'kurir' => ['nullable', 'array'],
+                'id_voucher' => ['nullable', 'integer'],
             ],
             [
                 'customer_name.required' => 'Nama, telepon, dan alamat wajib diisi.',
@@ -101,7 +104,7 @@ class CheckoutController extends Controller
         );
 
         try {
-            $summary = $checkout->place($request->user(), $data, $data['kurir'] ?? []);
+            $summary = $checkout->place($request->user(), $data, $data['kurir'] ?? [], $data['id_voucher'] ?? null);
         } catch (CheckoutException $e) {
             return back()->withInput()->with('error', $e->getMessage());
         }

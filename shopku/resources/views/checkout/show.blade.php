@@ -24,12 +24,23 @@
     <label>Alamat lengkap<input type="text" name="alamat" maxlength="255" placeholder="Jalan, nomor rumah, kelurahan" required value="{{ old('alamat') }}"></label>
     <label>Detail alamat (opsional)<textarea name="detail_alamat" rows="2" maxlength="1000" placeholder="Patokan, lantai, warna pagar...">{{ old('detail_alamat') }}</textarea></label>
 
-    <h2>2. Tandai lokasi tujuan</h2>
+    <h2>2. Pilih voucher (opsional)</h2>
+    <label>Voucher<select name="id_voucher" id="voucherSelect">
+        <option value="">Tidak menggunakan voucher</option>
+        @foreach ($vouchers as $voucher)
+            <option value="{{ $voucher->id_voucher }}" data-potongan="{{ $voucher->potongan_harga }}" data-minimum="{{ $voucher->minimal_belanja }}" @selected(old('id_voucher') == $voucher->id_voucher)>
+                {{ $voucher->nama_voucher }} — potongan {{ rupiah($voucher->potongan_harga) }}, minimal belanja {{ rupiah($voucher->minimal_belanja) }}
+            </option>
+        @endforeach
+    </select></label>
+    <p id="voucherInfo" class="small-muted">Pilih voucher untuk melihat potongan. Voucher hanya dapat digunakan sekali.</p>
+
+    <h2>3. Tandai lokasi tujuan</h2>
     <p class="small-muted">Klik peta untuk menaruh pin. Setiap area adalah zona satu kota di Indonesia (warna menunjukkan kelompok pulau); area yang kamu pilih akan disorot. Pulau yang tidak memiliki kota layanan berada di luar jangkauan.</p>
     <div id="map" class="map-box" aria-label="Peta pemilihan lokasi pengiriman"></div>
     <div class="coord-line">Koordinat: <code id="coordText">belum dipilih</code></div>
 
-    <h2>3. Pilih kurir untuk tiap gudang</h2>
+    <h2>4. Pilih kurir untuk tiap gudang</h2>
     <div id="hasilOngkir" class="courier-result" aria-live="polite"><p class="small-muted">Pilihan kurir muncul setelah lokasi ditandai di peta.</p></div>
 
     <button class="button button-primary button-full" id="btnPesan" type="submit" disabled>Buat pesanan</button>
@@ -44,6 +55,7 @@
     </div>
     @endforeach
     <div class="summary-line"><span>Subtotal barang</span><strong>{{ rupiah($subtotal) }}</strong></div>
+    <div class="summary-line"><span>Diskon voucher</span><strong id="diskonText">Rp0</strong></div>
     <div class="summary-line"><span>Total ongkir</span><strong id="ongkirTotal">–</strong></div>
     <div class="summary-total"><span>Total bayar</span><strong id="totalText" data-subtotal="{{ $subtotal }}">{{ rupiah($subtotal) }}</strong></div>
     <a class="back-link" href="{{ route('cart.index') }}">← Kembali ke keranjang</a>
@@ -56,6 +68,9 @@ const zonaLayanan = @json($zonaPeta);
 const gudangIds = @json($grup->keys()->map(fn ($k) => (int) $k)->values());
 let oldKurir = @json((object) $oldKurir);   // pilihan sebelumnya setelah error validasi
 const subtotal = Number(document.getElementById('totalText').dataset.subtotal);
+const voucherSelect = document.getElementById('voucherSelect');
+const voucherInfo = document.getElementById('voucherInfo');
+let diskonVoucher = 0;
 
 const map = L.map('map').setView([-2.5, 118], 5);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
@@ -94,7 +109,8 @@ function hitungTotal() {
   let ongkir = 0, lengkap = gudangIds.length > 0;
   gudangIds.forEach(function(g) { if (pilihan[g] === undefined) lengkap = false; else ongkir += pilihan[g]; });
   document.getElementById('ongkirTotal').textContent = lengkap ? rp(ongkir) : '–';
-  document.getElementById('totalText').textContent = rp(subtotal + (lengkap ? ongkir : 0));
+  document.getElementById('diskonText').textContent = rp(diskonVoucher);
+  document.getElementById('totalText').textContent = rp(Math.max(0, subtotal + (lengkap ? ongkir : 0) - diskonVoucher));
   btnPesan.disabled = !lengkap;
 }
 
@@ -164,6 +180,28 @@ function pilihKurir(g, opsi) {
   document.getElementById('kurirLabel-' + g.id_gudang).textContent = '(' + opsi.nama_kurir + ')';
   hitungTotal();
 }
+
+function perbaruiVoucher() {
+  const opt = voucherSelect.options[voucherSelect.selectedIndex];
+  if (!opt || !opt.value) {
+    diskonVoucher = 0;
+    voucherInfo.textContent = 'Tidak menggunakan voucher.';
+  } else {
+    const potongan = Number(opt.dataset.potongan || 0);
+    const minimum = Number(opt.dataset.minimum || 0);
+    if (subtotal < minimum) {
+      diskonVoucher = 0;
+      voucherInfo.textContent = 'Subtotal belum memenuhi minimal belanja ' + rp(minimum) + '. Voucher tidak diterapkan.';
+    } else {
+      diskonVoucher = Math.min(potongan, subtotal);
+      voucherInfo.textContent = 'Voucher memenuhi syarat. Potongan ' + rp(diskonVoucher) + ' akan diterapkan saat checkout.';
+    }
+  }
+  hitungTotal();
+}
+voucherSelect.addEventListener('change', perbaruiVoucher);
+perbaruiVoucher();
+
 
 map.on('click', e => pilihTitik(e.latlng.lat, e.latlng.lng));
 if (latInput.value && lngInput.value) pilihTitik(Number(latInput.value), Number(lngInput.value));   // pulihkan pin setelah error

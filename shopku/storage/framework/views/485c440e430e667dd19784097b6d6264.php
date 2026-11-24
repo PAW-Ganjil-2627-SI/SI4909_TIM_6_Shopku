@@ -1,0 +1,2 @@
+<?php if(session('flash')): ?><div class="notice"><?php echo e(session('flash')); ?></div><?php endif; ?>
+<?php /**PATH C:\xampp\htdocs\WAD_MFAR_E-COMMERCE_SI4909\shopku\resources\views/partials/flash.blade.php ENDPATH**/ ?>

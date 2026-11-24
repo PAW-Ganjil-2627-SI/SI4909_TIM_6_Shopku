@@ -14,7 +14,7 @@ class Order extends Model
 
     protected function casts(): array
     {
-        return ['subtotal' => 'float', 'ongkir' => 'float', 'total' => 'float'];
+        return ['subtotal' => 'float', 'diskon_voucher' => 'float', 'ongkir' => 'float', 'total' => 'float'];
     }
 
     public function user(): BelongsTo

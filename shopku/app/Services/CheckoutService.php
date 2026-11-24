@@ -9,6 +9,7 @@ use App\Models\OrderItem;
 use App\Models\Pengiriman;
 use App\Models\Product;
 use App\Models\User;
+use App\Models\Voucher;
 use Illuminate\Support\Facades\DB;
 
 class CheckoutService
@@ -29,12 +30,12 @@ class CheckoutService
      *
      * @throws CheckoutException
      */
-    public function place(User $user, array $data, array $kurirInput): array
+    public function place(User $user, array $data, array $kurirInput, ?int $idVoucher = null): array
     {
         $zona = $this->shipping->findZona((float) $data['latitude'], (float) $data['longitude'])
             ?? throw new CheckoutException('Titik tujuan di luar area layanan.');
 
-        $summary = DB::transaction(function () use ($user, $data, $kurirInput, $zona) {
+        $summary = DB::transaction(function () use ($user, $data, $kurirInput, $zona, $idVoucher) {
             $items = $this->cart->items(lock: true);
 
             if ($items->isEmpty() || $items->count() !== count($this->cart->raw())) {
@@ -48,6 +49,20 @@ class CheckoutService
 
             $subtotal = (float) $items->sum(fn (CartItem $i) => $i->subtotal());
 
+            // Validasi voucher dilakukan ulang di server dan dikunci dalam transaksi.
+            $voucher = null;
+            $diskonVoucher = 0.0;
+            if ($idVoucher !== null && $idVoucher !== '') {
+                $voucher = Voucher::where('id_voucher', $idVoucher)->lockForUpdate()->first();
+                if (! $voucher || $voucher->status_voucher !== 'Tersedia') {
+                    throw new CheckoutException('Voucher sudah tidak tersedia. Silakan pilih voucher lain.');
+                }
+                if ($subtotal < (float) $voucher->minimal_belanja) {
+                    throw new CheckoutException('Subtotal belum memenuhi minimal belanja voucher ini.');
+                }
+                $diskonVoucher = min((float) $voucher->potongan_harga, $subtotal);
+            }
+
             // Ongkir per gudang asal.
             $ongkir = 0.0;
             $pengiriman = [];
@@ -60,7 +75,7 @@ class CheckoutService
                 $ongkir += $tarif->harga;
                 $pengiriman[(int) $idGudang] = ['gudang' => $group['gudang'], 'tarif' => $tarif];
             }
-            $total = $subtotal + $ongkir;
+            $total = max(0, $subtotal + $ongkir - $diskonVoucher);
             $detail = trim((string) ($data['detail_alamat'] ?? ''));
 
             // 1) alamat tujuan (titik peta + zona tujuan)
@@ -73,7 +88,7 @@ class CheckoutService
                 'longitude' => $data['longitude'],
             ]);
 
-            // 2) pesanan (subtotal + jumlah ongkir = total)
+            // 2) pesanan (subtotal + ongkir - diskon voucher = total)
             $order = Order::create([
                 'order_number' => 'SKU-'.now()->format('YmdHis').'-'.random_int(100, 999),
                 'id_pengguna' => $user->id,
@@ -81,6 +96,8 @@ class CheckoutService
                 'phone' => $data['phone'],
                 'address' => $detail !== '' ? $data['alamat'].' ('.$detail.')' : $data['alamat'],
                 'subtotal' => $subtotal,
+                'id_voucher' => $voucher?->id_voucher,
+                'diskon_voucher' => $diskonVoucher,
                 'ongkir' => $ongkir,
                 'total' => $total,
                 'status' => 'Menunggu pembayaran',
@@ -134,10 +151,18 @@ class CheckoutService
                 ];
             }
 
+            if ($voucher) {
+                $voucher->status_voucher = 'Sudah Klaim';
+                $voucher->save();
+            }
+
             return [
                 'id' => $order->id,
                 'order_number' => $order->order_number,
                 'subtotal' => $subtotal,
+                'id_voucher' => $voucher?->id_voucher,
+                'nama_voucher' => $voucher?->nama_voucher,
+                'diskon_voucher' => $diskonVoucher,
                 'ongkir' => $ongkir,
                 'total' => $total,
                 'nama_zona' => $zona['nama_zona'],

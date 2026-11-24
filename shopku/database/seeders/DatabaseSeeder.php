@@ -20,7 +20,8 @@ class DatabaseSeeder extends Seeder
          $this->call([
             ReferensiPengirimanSeeder::class,   
             ProdukSeeder::class,
-            AdminSeeder::class,                
+            AdminSeeder::class,   
+            VoucherSeeder::class,             
         ]);
     }
 }

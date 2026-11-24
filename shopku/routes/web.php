@@ -7,6 +7,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\VoucherController;
 // =====================================
 // HALAMAN UTAMA SHOPKU
 // =====================================
@@ -56,6 +57,22 @@ Route::post('/logout', [AuthController::class, 'logout'])
 Route::get('/keranjang', [CartController::class, 'index'])->name('cart.index');
 Route::post('/keranjang/tambah', [CartController::class, 'add'])->name('cart.add');
 Route::post('/keranjang/ubah', [CartController::class, 'update'])->name('cart.update');
+
+//Voucher
+Route::get('/admin/voucher', [VoucherController::class, 'admin'])
+    ->name('voucher.admin');
+
+// Menambahkan voucher
+Route::post('/admin/voucher', [VoucherController::class, 'store'])
+    ->name('voucher.store');
+
+// Mengedit voucher
+Route::put('/admin/voucher/{id}', [VoucherController::class, 'update'])
+    ->name('voucher.update');
+
+// Menghapus voucher
+Route::delete('/admin/voucher/{id}', [VoucherController::class, 'destroy'])
+    ->name('voucher.destroy');
 
 Route::middleware('auth')->group(function () {
     Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout.show');
