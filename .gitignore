@@ -1,0 +1,4 @@
+
+shopku/.env
+shopku/vendor/
+shopku/storage/*.key
