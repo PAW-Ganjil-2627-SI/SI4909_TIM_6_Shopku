@@ -21,7 +21,8 @@ class DatabaseSeeder extends Seeder
             ReferensiPengirimanSeeder::class,   
             ProdukSeeder::class,
             AdminSeeder::class,   
-            VoucherSeeder::class,             
+            VoucherSeeder::class,
+            AlamatSeeder::class,
         ]);
     }
 }

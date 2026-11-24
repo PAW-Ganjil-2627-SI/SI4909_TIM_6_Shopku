@@ -8,6 +8,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\VoucherController;
+use App\Http\Controllers\AlamatController;
 // =====================================
 // HALAMAN UTAMA SHOPKU
 // =====================================
@@ -41,6 +42,10 @@ Route::get('/register', [AuthController::class, 'showRegister'])
 
 Route::post('/register', [AuthController::class, 'register'])
     ->name('register.submit');
+// halaman profil
+Route::get('/pengaturanprofil', fn () => redirect()->route('alamat.index'));
+Route::post('/profil', [PelangganController::class, 'simpan'])->name('profil.simpan');
+Route::resource('alamat', AlamatController::class)->except(['create', 'show']);
 
 // =====================================
 // LOGOUT

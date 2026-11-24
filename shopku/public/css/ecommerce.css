@@ -2174,3 +2174,274 @@ button { cursor: pointer; }
 .courier-group { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 2px; margin: 0 0 12px; }
 .courier-group legend { font-weight: 700; font-size: 14px; padding: 0 6px; }
 
+.page-akun {
+    background: #f5f5f5;
+    min-height: 100vh;
+}
+
+/* Header tetap putih supaya sama dengan katalog */
+.page-akun > header {
+    background: #fff;
+}
+
+/* Logo di layout berupa <a>, jadi garis bawahnya dihilangkan */
+a.logo {
+    text-decoration: none;
+}
+
+/* Menu navigasi yang sedang aktif */
+.category-nav a.active {
+    color: #DAA520;
+    font-weight: bold;
+}
+
+/* Area isi halaman: di tengah, lebar maksimal 1000px */
+.page-wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px 20px 40px;
+}
+
+/* Baris judul halaman (judul kiri, tombol kembali kanan) */
+.page-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+
+/* ---------- 2. JUDUL ---------- */
+
+.page-akun h1,
+.page-akun h2 {
+    color: #222;
+    margin-top: 0;
+}
+
+.page-akun h1 {
+    font-size: 26px;
+}
+
+/* Judul tiap kartu: garis emas di kiri */
+.page-akun h2 {
+    font-size: 18px;
+    margin-bottom: 16px;
+    padding-left: 10px;
+    border-left: 4px solid #DAA520;
+}
+
+
+/* ---------- 3. KARTU ---------- */
+
+/* Kotak putih bersudut membulat dengan bayangan tipis */
+.kotak {
+    background: #fff;
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 10px #0000000d;
+}
+
+
+/* ---------- 4. PESAN SUKSES ---------- */
+
+.message {
+    padding: 12px;
+    margin-bottom: 18px;
+    border-radius: 6px;
+    background: #e1f4e5;
+    color: #205b2b;
+}
+
+
+/* ---------- 5. FORM ---------- */
+
+/* Dua kolom */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 8px;
+}
+
+/* Field yang melebar penuh (Alamat Lengkap) */
+.form-group.full-width {
+    grid-column: span 2;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+    color: #333;
+    background: #fff;
+}
+
+/* Saat kolom diklik: border dan glow emas */
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #DAA520;
+    box-shadow: 0 0 0 2px #daa52033;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+/* Pesan error validasi per kolom */
+.error {
+    display: block;
+    margin-top: 4px;
+    color: #c62828;
+    font-size: 13px;
+}
+
+
+/* ---------- 6. TOMBOL ---------- */
+
+.button {
+    display: inline-block;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 6px;
+    background: #DAA520;
+    color: #fff;
+    font: inherit;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.button:hover {
+    opacity: 0.85;
+}
+
+.button-primary   { background: #DAA520; }  /* Simpan, Tambah, Update */
+.button-secondary { background: #555; }     /* Edit, Batal, Kembali */
+.button-danger    { background: #c62828; }  /* Hapus */
+
+/* Tombol kecil untuk di dalam tabel */
+.button-small {
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+
+/* ---------- 7. TABEL ---------- */
+
+.total-info {
+    margin-bottom: 12px;
+}
+
+/* Tabel bisa di-scroll ke samping di layar kecil */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.page-akun table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.page-akun th,
+.page-akun td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    vertical-align: top;
+}
+
+.page-akun th {
+    background: #f1f1f1;
+    white-space: nowrap;
+}
+
+.page-akun tbody tr:hover {
+    background: #fafafa;
+}
+
+/* Tulisan "Belum ada alamat." */
+.empty-row {
+    text-align: center !important;
+    color: #777;
+}
+
+/* Label "Utama" */
+.badge {
+    display: inline-block;
+    background: #DAA520;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+/* Tombol Edit dan Hapus berjajar */
+.aksi-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+
+/* ---------- 8. RESPONSIF ---------- */
+
+/* Layar tablet ke bawah */
+@media (max-width: 800px) {
+    .page-wrap {
+        padding: 16px 12px 32px;
+    }
+
+    .top-header {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 12px 20px;
+        gap: 12px;
+    }
+
+    .search-container {
+        min-width: 0;
+        order: 3;
+        flex-basis: 100%;
+        max-width: none;
+    }
+
+    .header-actions {
+        display: none;
+    }
+
+    .category-nav {
+        gap: 20px;
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding: 0 20px;
+    }
+}
+
+/* Layar HP: form jadi satu kolom */
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full-width {
+        grid-column: auto;
+    }
+}

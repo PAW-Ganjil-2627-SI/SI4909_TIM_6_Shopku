@@ -73,7 +73,7 @@
 
                             <div class="profile-menu-divider"></div>
 
-                            <a href="#" class="profile-menu-item">
+                            <a href="{{ route('alamat.index')}}" class="profile-menu-item">
                                 <span>👤</span>
                                 Pengaturan akun
                             </a>
