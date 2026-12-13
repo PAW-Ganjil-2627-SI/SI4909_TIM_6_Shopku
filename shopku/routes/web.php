@@ -123,3 +123,8 @@ Route::middleware(['auth', 'admin'])
                 'data' => \App\Models\Product::all()
             ]);
         });
+
+        // Endpoint API untuk praktikum deployment
+Route::get('/api/Alamat', function () {
+    return \App\Models\Alamat::all();
+});
