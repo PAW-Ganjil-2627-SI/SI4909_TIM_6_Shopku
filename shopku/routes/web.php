@@ -113,7 +113,13 @@ Route::middleware(['auth', 'admin'])
         // HAPUS PRODUK
         Route::delete('/products/{product}', [ProductController::class, 'destroy'])
             ->name('admin.products.destroy');
-        
             
 
     });
+
+    Route::get('api/products', function () {
+            return response()->json([
+                'status' => 'success',
+                'data' => \App\Models\Product::all()
+            ]);
+        });
