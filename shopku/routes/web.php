@@ -9,6 +9,7 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\VoucherController;
 use App\Http\Controllers\AlamatController;
+
 // =====================================
 // HALAMAN UTAMA SHOPKU
 // =====================================
@@ -117,3 +118,8 @@ Route::middleware(['auth', 'admin'])
             
 
     });
+
+// Endpoint API untuk praktikum deployment
+Route::get('/api/products', function () {
+    return \App\Models\Product::all();
+});
