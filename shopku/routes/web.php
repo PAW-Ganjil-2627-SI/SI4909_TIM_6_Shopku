@@ -8,6 +8,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\VoucherController;
+use App\Http\Controllers\AlamatController;
 // =====================================
 // HALAMAN UTAMA SHOPKU
 // =====================================
@@ -41,6 +42,10 @@ Route::get('/register', [AuthController::class, 'showRegister'])
 
 Route::post('/register', [AuthController::class, 'register'])
     ->name('register.submit');
+// halaman profil
+Route::get('/pengaturanprofil', fn () => redirect()->route('alamat.index'));
+Route::post('/profil', [PelangganController::class, 'simpan'])->name('profil.simpan');
+Route::resource('alamat', AlamatController::class)->except(['create', 'show']);
 
 // =====================================
 // LOGOUT
@@ -108,7 +113,18 @@ Route::middleware(['auth', 'admin'])
         // HAPUS PRODUK
         Route::delete('/products/{product}', [ProductController::class, 'destroy'])
             ->name('admin.products.destroy');
-        
             
 
     });
+
+    Route::get('api/products', function () {
+            return response()->json([
+                'status' => 'success',
+                'data' => \App\Models\Product::all()
+            ]);
+        });
+
+        // Endpoint API untuk praktikum deployment
+Route::get('/api/alamat', function () {
+    return \App\Models\Alamat::all();
+});

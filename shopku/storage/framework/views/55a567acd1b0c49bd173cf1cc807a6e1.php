@@ -75,7 +75,7 @@
 
                             <div class="profile-menu-divider"></div>
 
-                            <a href="#" class="profile-menu-item">
+                            <a href="<?php echo e(route('alamat.index')); ?>" class="profile-menu-item">
                                 <span>👤</span>
                                 Pengaturan akun
                             </a>
