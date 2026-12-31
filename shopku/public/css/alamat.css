@@ -1,0 +1,38 @@
+.akun { max-width: 1100px; margin: 0 auto; padding: 32px 20px 56px; }
+.akun * { box-sizing: border-box; }
+.akun h1 { margin: 0 0 4px; font-size: 28px; color: #222; }
+.akun h2 { margin: 0 0 16px; font-size: 18px; color: #222; }
+.akun p { margin: 0; }
+.akun .ak-sub { color: #6b6b6b; margin-bottom: 24px; }
+.akun .ak-sukses { background: #eaf6ec; border: 1px solid #c4e3ca; color: #23602f; padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; }
+.akun .ak-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
+.akun .ak-panel { border: 1px solid #e5e5e5; border-radius: 10px; padding: 22px; background: #fff; }
+
+.akun .ak-alamat { border: 1px solid #e5e5e5; border-radius: 10px; padding: 18px 20px; margin-bottom: 12px; display: flex; justify-content: space-between; gap: 18px; }
+.akun .ak-alamat.utama { border: 2px solid #DAA520; background: #fffbf0; }
+.akun .ak-info { min-width: 0; overflow-wrap: anywhere; line-height: 1.6; color: #555; }
+.akun .ak-info strong { color: #222; font-size: 16px; margin-right: 8px; }
+.akun .ak-tag { display: inline-block; background: #DAA520; color: #222; font-size: 12px; font-weight: 700; padding: 1px 9px; border-radius: 99px; }
+.akun .ak-aksi { display: flex; gap: 8px; align-items: flex-start; }
+.akun .ak-aksi form { margin: 0; }
+
+.akun .ak-btn { display: inline-block; border: 1px solid #DAA520; background: #DAA520; color: #222; font: 700 14px Arial, sans-serif; padding: 10px 16px; border-radius: 6px; cursor: pointer; text-decoration: none; }
+.akun .ak-btn:hover { background: #c4931a; }
+.akun .ak-btn.garis { background: #fff; border-color: #ccc; color: #333; padding: 7px 13px; }
+.akun .ak-btn.hapus { background: #fff; border-color: #e3b4b4; color: #a52a2a; padding: 7px 13px; }
+
+.akun details { border: 1px dashed #c9a23a; border-radius: 10px; margin-top: 16px; }
+.akun summary { padding: 16px 20px; cursor: pointer; font-weight: 700; color: #7a5a00; }
+.akun details form { padding: 4px 20px 20px; }
+
+.akun .ak-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+.akun .ak-panel .ak-fields { grid-template-columns: 1fr; }
+.akun .lebar { grid-column: 1 / -1; }
+.akun label { display: block; font-size: 13px; font-weight: 700; color: #444; }
+.akun input, .akun textarea { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid #ccc; border-radius: 6px; font: 400 14px Arial, sans-serif; }
+.akun input:focus, .akun textarea:focus { outline: 2px solid #DAA520; border-color: #DAA520; }
+.akun .ak-error { display: block; color: #a52a2a; font-weight: 400; margin-top: 4px; }
+.akun .ak-panel .ak-btn { width: 100%; }
+
+@media (max-width: 860px) { .akun .ak-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .akun .ak-alamat { flex-direction: column; } .akun .ak-fields { grid-template-columns: 1fr; } }
