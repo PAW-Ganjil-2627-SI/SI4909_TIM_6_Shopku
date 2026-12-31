@@ -287,6 +287,28 @@
                 @enderror
             </div>
 
+            {{-- GUDANG --}}
+            <div class="form-group">
+                <label for="id_gudang">Gudang Produk</label>
+
+                <select id="id_gudang" name="id_gudang" required>
+                    <option value="">Pilih gudang</option>
+
+                    @foreach ($gudangs as $gudang)
+                        <option
+                            value="{{ $gudang->id_gudang }}"
+                            {{ old('id_gudang', $product->id_gudang ?? '') == $gudang->id_gudang ? 'selected' : '' }}
+                        >
+                            Gudang #{{ $gudang->id_gudang }}
+                        </option>
+                    @endforeach
+                </select>
+
+                @error('id_gudang')
+                    <small class="form-error">{{ $message }}</small>
+                @enderror
+            </div>
+
             {{-- GAMBAR --}}
             <div class="form-group">
                 <label for="image">Gambar Produk</label>
