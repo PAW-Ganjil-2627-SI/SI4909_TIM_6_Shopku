@@ -23,6 +23,7 @@ class Product extends Model
         'subcategory',
         'brand',
         'description',
+        'id_gudang',
     ];
 
     protected $casts = [
@@ -55,3 +56,4 @@ class Product extends Model
         return asset('products/'.basename($this->image_path));
     }
 }
+

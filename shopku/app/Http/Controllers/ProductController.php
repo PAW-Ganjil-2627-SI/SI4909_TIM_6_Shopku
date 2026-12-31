@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use App\Models\Gudang;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -29,13 +30,13 @@ class ProductController extends Controller
         ));
     }
 
-
     // MENAMPILKAN FORM TAMBAH PRODUK
     public function create()
     {
-        return view('admin.create');
-    }
+        $gudangs = Gudang::all();
 
+        return view('admin.create', compact('gudangs'));
+    }
 
     // MENYIMPAN PRODUK BARU
     public function store(Request $request)
@@ -46,6 +47,7 @@ class ProductController extends Controller
             'price' => ['required', 'numeric', 'min:0'],
             'size' => ['nullable', 'string', 'max:255'],
             'stock' => ['required', 'integer', 'min:0'],
+            'id_gudang' => ['required', 'exists:gudang,id_gudang'],
 
             'target_audience' => ['required', 'array', 'min:1'],
             'target_audience.*' => [
@@ -76,13 +78,13 @@ class ProductController extends Controller
             ->with('success', 'Produk berhasil ditambahkan!');
     }
 
-
     // MENAMPILKAN FORM EDIT PRODUK
     public function edit(Product $product)
     {
-        return view('admin.create', compact('product'));
-    }
+        $gudangs = Gudang::all();
 
+        return view('admin.create', compact('product', 'gudangs'));
+    }
 
     // MEMPERBARUI PRODUK
     public function update(Request $request, Product $product)
@@ -93,6 +95,7 @@ class ProductController extends Controller
             'price' => ['required', 'numeric', 'min:0'],
             'size' => ['nullable', 'string', 'max:255'],
             'stock' => ['required', 'integer', 'min:0'],
+            'id_gudang' => ['required', 'exists:gudang,id_gudang'],
 
             'target_audience' => ['required', 'array', 'min:1'],
             'target_audience.*' => [
@@ -130,7 +133,6 @@ class ProductController extends Controller
             ->with('success', 'Produk berhasil diperbarui!');
     }
 
-
     // MENGHAPUS PRODUK
     public function destroy(Product $product)
     {
@@ -145,11 +147,9 @@ class ProductController extends Controller
             ->with('success', 'Produk berhasil dihapus!');
     }
 
-
     // MENAMPILKAN HALAMAN UTAMA DAN FILTER PRODUK
     public function index(Request $request)
     {
-        // QUERY DASAR PRODUK
         $query = Product::query();
 
         // FILTER MULTIPLE TARGET AUDIENS
@@ -191,19 +191,18 @@ class ProductController extends Controller
             $query->where('brand', $request->brand);
         }
 
-        // AMBIL PRODUK SESUAI SEMUA FILTER
         $products = $query->latest()->get();
 
         return view('index', compact('products'));
     }
 
-
     // MENAMPILKAN DETAIL PRODUK
     public function show(int $id)
     {
-        $product = Product::active()->with('gudang')->findOrFail($id);
+        $product = Product::active()
+            ->with('gudang')
+            ->findOrFail($id);
+
         return view('products.show', compact('product'));
     }
-    
-    
 }
