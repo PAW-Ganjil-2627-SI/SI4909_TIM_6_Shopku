@@ -78,22 +78,6 @@ Route::post('/keranjang/ubah', [CartController::class, 'update'])
     ->name('cart.update');
 
 // =====================================
-// VOUCHER
-// =====================================
-
-Route::get('/admin/voucher', [VoucherController::class, 'admin'])
-    ->name('voucher.admin');
-
-Route::post('/admin/voucher', [VoucherController::class, 'store'])
-    ->name('voucher.store');
-
-Route::put('/admin/voucher/{id}', [VoucherController::class, 'update'])
-    ->name('voucher.update');
-
-Route::delete('/admin/voucher/{id}', [VoucherController::class, 'destroy'])
-    ->name('voucher.destroy');
-
-// =====================================
 // CHECKOUT DAN PESANAN
 // =====================================
 
@@ -123,8 +107,13 @@ Route::middleware(['auth', 'admin'])
     ->prefix('admin')
     ->group(function () {
 
+        // DASHBOARD ADMIN
         Route::get('/dashboard', [ProductController::class, 'dashboard'])
             ->name('admin.dashboard');
+
+        // =====================================
+        // KELOLA PRODUK
+        // =====================================
 
         Route::get('/products/create', [ProductController::class, 'create'])
             ->name('admin.products.create');
@@ -140,6 +129,23 @@ Route::middleware(['auth', 'admin'])
 
         Route::delete('/products/{product}', [ProductController::class, 'destroy'])
             ->name('admin.products.destroy');
+
+        // =====================================
+        // KELOLA VOUCHER
+        // =====================================
+
+        Route::get('/voucher', [VoucherController::class, 'admin'])
+            ->name('voucher.admin');
+
+        Route::post('/voucher', [VoucherController::class, 'store'])
+            ->name('voucher.store');
+
+        Route::put('/voucher/{id}', [VoucherController::class, 'update'])
+            ->name('voucher.update');
+
+        Route::delete('/voucher/{id}', [VoucherController::class, 'destroy'])
+            ->name('voucher.destroy');
+
     });
 
 // =====================================

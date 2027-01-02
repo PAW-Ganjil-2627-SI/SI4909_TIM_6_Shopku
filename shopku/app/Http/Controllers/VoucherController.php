@@ -26,7 +26,7 @@ class VoucherController extends Controller
             $editVoucher = Voucher::findOrFail($request->edit);
         }
 
-        return view('data_voucher', compact('vouchers', 'editVoucher'));
+        return view('voucher.data_voucher', compact('vouchers', 'editVoucher'));
     }
 
     // Menambahkan voucher

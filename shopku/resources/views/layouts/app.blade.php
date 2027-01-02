@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -16,7 +15,7 @@
 <body>
 
     {{-- HEADER BERDASARKAN HALAMAN --}}
-    @if(request()->routeIs('admin.dashboard', 'admin.products.*'))
+    @if(request()->routeIs('admin.dashboard', 'admin.products.*', 'voucher.*'))
         @include('admin.partials.header')
     @else
         @include('partials.header')
@@ -27,7 +26,7 @@
     </main>
 
     {{-- FOOTER SHOPKU --}}
-    @if(!request()->routeIs('admin.dashboard', 'admin.products.*'))
+    @if(!request()->routeIs('admin.dashboard', 'admin.products.*', 'voucher.*'))
 
         <footer class="shopku-footer">
 
