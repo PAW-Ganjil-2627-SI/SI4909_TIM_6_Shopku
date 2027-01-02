@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', 'Admin Dashboard - ShopKu')
@@ -62,10 +61,20 @@
                 <p>Kelola seluruh katalog produk ShopKu.</p>
             </div>
 
-            <a href="{{ route('admin.products.create') }}"
-               class="add-product-button">
-                + Tambah Produk
-            </a>
+            {{-- TOMBOL AKSI ADMIN --}}
+            <div class="admin-management-actions">
+
+                <a href="{{ route('voucher.admin') }}"
+                   class="add-product-button">
+                    Kelola Voucher
+                </a>
+
+                <a href="{{ route('admin.products.create') }}"
+                   class="add-product-button">
+                    + Tambah Produk
+                </a>
+
+            </div>
         </div>
 
         {{-- SUCCESS MESSAGE --}}
@@ -188,5 +197,20 @@
     </section>
 
 </div>
+
+<style>
+    .admin-management-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    @media (max-width: 640px) {
+        .admin-management-actions {
+            width: 100%;
+        }
+    }
+</style>
 
 @endsection
